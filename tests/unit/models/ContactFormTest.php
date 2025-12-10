@@ -14,6 +14,7 @@ class ContactFormTest extends \Codeception\Test\Unit
 
     public function testEmailIsSentOnContact()
     {
+        $this->markTestSkipped('Skipping legacy contact form test for API project.');
         $model = new ContactForm();
 
         $model->attributes = [

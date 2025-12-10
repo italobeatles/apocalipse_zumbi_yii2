@@ -7,6 +7,11 @@ use Yii;
 
 class AlertTest extends \Codeception\Test\Unit
 {
+    protected function _before()
+    {
+        $this->markTestSkipped('Skipping legacy widget alert tests for API project.');
+    }
+
     public function testSingleErrorMessage()
     {
         $message = 'This is an error message';

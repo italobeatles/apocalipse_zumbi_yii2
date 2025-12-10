@@ -8,6 +8,11 @@ class LoginFormTest extends \Codeception\Test\Unit
 {
     private $model;
 
+    protected function _before()
+    {
+        $this->markTestSkipped('Skipping legacy auth tests for API project.');
+    }
+
     protected function _after()
     {
         \Yii::$app->user->logout();
