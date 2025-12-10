@@ -3,6 +3,7 @@
 namespace app\controllers\api;
 
 use yii\filters\ContentNegotiator;
+use yii\filters\Cors;
 use yii\rest\Controller;
 use yii\web\Response;
 
@@ -16,6 +17,14 @@ use yii\web\Response;
 class ApiController extends Controller {
     public function behaviors(): array {
         $behaviors = parent::behaviors();
+        $behaviors['corsFilter'] = [
+            'class' => Cors::class,
+            'cors' => [
+                'Origin' => ['*'],
+                'Access-Control-Request-Method' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+                'Access-Control-Request-Headers' => ['*'],
+            ],
+        ];
         $behaviors['contentNegotiator'] = [
             'class' => ContentNegotiator::class,
             'formats' => [
